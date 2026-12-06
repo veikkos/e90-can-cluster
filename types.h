@@ -28,7 +28,8 @@ enum GEAR_MANUAL {
 
 enum GEAR_MODE {
     NORMAL,
-    SPORT
+    SPORT,
+    AUTOMATIC  // explicitGear is the gear the gearbox is in
 };
 
 enum DRIVE_MODE {

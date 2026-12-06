@@ -394,7 +394,7 @@ bool canSendGearboxData() {
 
     // Byte 1 – Explicit gear selection like "D1", "S1" or "M1" depending on the mode
     uint8_t byte1 = 0x0F;
-    if (s_input.explicitGear != NONE
+    if (s_input.explicitGear != NONE && s_input.mode != AUTOMATIC
 #if !defined(GEAR_EXPLICIT_NUMBER_IN_SPORT)
         && s_input.mode != SPORT
 #endif
@@ -442,12 +442,40 @@ bool canSendGearboxData() {
 #if defined(GEAR_SPORT_S)
         byte4 = 0xF1; // "S"
 #endif
-    } else if (s_input.explicitGear != NONE) {
+    } else if (s_input.explicitGear != NONE && s_input.mode != AUTOMATIC) {
         byte4 = 0xF2; // "M" in manual mode
     }
 
+    uint8_t byte2 = 0xFF;
+    uint8_t byte5 = 0xFF;
+
+#if defined(M_CLUSTER)
+    // As a 2008 M3 sends it: byte 4 F8 shows "D" with the gear, F2 the plain gear, and byte 5
+    // 5n the Drivelogic level n (1-5) next to it, here from the drive mode. D and sport show
+    // "D1".."D7", manual the plain gear. The automatic's D (byte 1 0F) and S (F1) stay blank
+    // on this cluster. P, R and N as above.
+    byte2 = 0x9F;
+    byte5 = 0x00;
+    if (s_input.currentGear == DRIVE && s_input.explicitGear != NONE) {
+        byte1 = (uint8_t)((s_input.explicitGear + 4) << 4);
+        byte4 = s_input.mode == NORMAL ? 0xF2 : 0xF8;
+        switch (s_input.drive_mode) {
+            case DM_COMFORT:    byte5 = 0x51; break;
+            case DM_SPORT:      byte5 = 0x53; break;
+            case DM_SPORT_PLUS: byte5 = 0x55; break;
+            default:            break;  // no Drivelogic shown
+        }
+    }
+    // Unlike the normal cluster, it keeps showing the gear with the ignition off: lever "off"
+    if (s_input.ignition < IG_ON) {
+        byte0 = 0xF0;
+        byte1 = 0x0F;
+        byte4 = 0xF0;
+    }
+#endif
+
     uint8_t frame[8] = {
-        byte0, byte1, 0xFF, byte3, byte4, 0xFF, 0xFF, 0xFF
+        byte0, byte1, byte2, byte3, byte4, byte5, 0xFF, 0xFF
     };
 
     canSend(ID, frame);

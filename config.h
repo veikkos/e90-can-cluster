@@ -75,6 +75,10 @@
 // Comment away to show "DS" in sport mode, use with GEAR_SPORT_S
 #define GEAR_EXPLICIT_NUMBER_IN_SPORT
 
+// Enable for a cluster coded as M (MOTORSPORT wert_01, GETRIEBE_ART ssg): big gear display,
+// "D1".."D7" in automatic and sport and the plain gear number in manual
+//#define M_CLUSTER
+
 // Uncomment if you get cruise control warnings
 //#define CAN_CRUISE_ALT
 

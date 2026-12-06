@@ -208,9 +208,9 @@ static void serialParse() {
         s_input.currentGear = REVERSE;
         s_input.mode = NORMAL;
     } else if (gearMode == GEAR_EXT_AUTOMATIC) {
-        s_input.explicitGear = NONE;
+        s_input.explicitGear = (GEAR_MANUAL)(min(gear - 1, NUMBER_OF_GEARS));
         s_input.currentGear = DRIVE;
-        s_input.mode = NORMAL;
+        s_input.mode = AUTOMATIC;
     } else {
         s_input.explicitGear = (GEAR_MANUAL)(min(gear - 1, NUMBER_OF_GEARS));
         s_input.currentGear = DRIVE;
