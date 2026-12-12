@@ -91,6 +91,7 @@ bool canSendLights() {
     const uint32_t ID = 0x21A;
     static uint8_t frame[8] = {0x00, 0x00, 0xF7, 0, 0, 0, 0, 0};
     static uint8_t last_value = 0xFF;
+    static bool last_assist = false;
     static uint8_t counter = 0;
     counter++;
 
@@ -100,11 +101,17 @@ bool canSendLights() {
     if (s_input.light_highbeam) lights |= L_MAIN;
     if (s_input.light_fog) lights |= L_FOG;
 
+    // Byte 2 bits 3-2: high beam assistant 01 = off, 10 = active (symbol,
+    // needs FLA_VERBAUT coded in the cluster). The other bits stay as in the car.
+    bool assist = s_input.light_high_beam_assist;
+
     // Emit on change or otherwise every ~5 s
-    if (lights != last_value || counter % 100 == 0) {
+    if (lights != last_value || assist != last_assist || counter % 100 == 0) {
         last_value = lights;
+        last_assist = assist;
         counter = 0;
         frame[0] = lights;
+        frame[2] = assist ? 0xFB : 0xF7;
         canSend(ID, frame);
         return true;
     }

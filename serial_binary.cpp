@@ -171,6 +171,7 @@ static void serialParse() {
     s_input.checkered_flag   = flagsExt & (1UL << 5);
     s_input.limit_yellow     = flagsExt & (1UL << 6);
     s_input.limit_red        = flagsExt & (1UL << 7);
+    s_input.light_high_beam_assist = flagsExt & (1UL << 11);
 
     s_input.fuel_injection   = parse_u16(&p[idx]); idx += 2;
     s_input.custom_light     = parse_u16(&p[idx]); idx += 2;

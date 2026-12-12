@@ -29,6 +29,7 @@ The code is able to control following things on the cluster
     - Average fuel consumption
     - Range
 - Light symbols (high beams, fog lights front/back)
+    - High beam assistant symbol, if the cluster is coded with `FLA_VERBAUT` (binary protocol only)
 - Fuel gauge
     - Relatively well calibrated out-of-the-box
     - Low fuel warning is automatic based on the level

@@ -148,6 +148,7 @@ struct SInput {
     bool custom_light_on = false;
     bool light_shift = false;
     bool light_highbeam = false;
+    bool light_high_beam_assist = false;
     bool light_lowbeam = true;
     bool light_fog = false;
     bool light_tc_active = false;
