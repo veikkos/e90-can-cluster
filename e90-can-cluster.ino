@@ -387,6 +387,20 @@ bool canSuppressSos() {
     return true;
 }
 
+// Shift indicator up arrow with the next gear, from the game's shift light. Manual cars only:
+// needs GETRIEBE_ART handschalter, SCHALT_PKT_BC aktiv and SCHALT_HINW_ID_MONITOR aktiv.
+// Byte 0 high nibble: gear, byte 1: 1 = down, 2 = up
+bool canSendShiftIndicator() {
+    uint8_t frame[8] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+    uint8_t gear = (uint8_t)s_input.explicitGear;
+    if (s_input.light_shift && s_input.currentGear == DRIVE && gear != NONE && gear < NUMBER_OF_GEARS) {
+        frame[0] = (uint8_t)((gear + 1) << 4);
+        frame[1] = 0x02;
+    }
+    canSend(0x2F3, frame);
+    return true;
+}
+
 bool canSendGearboxData() {
     const uint32_t ID = 0x1D2;
 
@@ -803,6 +817,7 @@ void loop() {
             queuePush(canSendVehicleDynamics);
             queuePush(canSendSpeed);
             queuePush(canSendRPM);
+            queuePush(canSendShiftIndicator);
         }
         // Send every 50 ms
         if (s_timers.canCounter % 5 == 1) {

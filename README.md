@@ -44,6 +44,8 @@ The code is able to control following things on the cluster
     - Current selection (P, R, N, D)
     - Manual mode (M1, M2...)
     - "Sport" automatic mode (Sport D1, Sport D2...)
+- Shift indicator up arrow from the game's shift light, manual cars only (binary protocol only)
+    - Needs coding: `GETRIEBE_ART` handschalter, `SCHALT_PKT_BC` and `SCHALT_HINW_ID_MONITOR` aktiv
 - Cruise control
     - Also Adaptive Cruise Control with https://github.com/veikkos/driver_assistance_angelo234!
     - Try `CAN_CRUISE_ALT` if you get cruise control error - for now it just suppresses the warning and cruise functionality is unavailable
@@ -113,7 +115,7 @@ The following Siemens VDO clusters have been tested to be working:
 
 \*\* mostly tested, requires `CAN_CRUISE_ALT`
 
-Fully tested models are from Euro (km/h) cars __with automatic gearboxes__. It is handy because those can show the gear selection (P, R, N, D) and manual mode (M1, M2...) as well as a "Sport" mode. Manual gear clusters are not currently fully supported (pull request welcome) but should still work.
+Fully tested models are from Euro (km/h) cars __with automatic gearboxes__. It is handy because those can show the gear selection (P, R, N, D) and manual mode (M1, M2...) as well as a "Sport" mode. Manual gearbox clusters are supported too.
 
 Other clusters might not work completely but could need some adaptation. Also mph needs some adaptation e.g. in the cruise control code.
 
